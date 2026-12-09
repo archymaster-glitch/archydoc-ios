@@ -1,0 +1,29 @@
+name: Compilation iPhone ARCHYDOC
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  compile:
+    runs-on: macos-14
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer XcodeGen
+        run: brew install xcodegen
+      - name: Générer le projet Xcode
+        run: xcodegen generate
+      - name: Compiler (simulateur, sans signature)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project ARCHYDOC.xcodeproj -scheme ARCHYDOC \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            2>&1 | tee build.log
+      - name: Conserver le journal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journal-compilation
+          path: build.log
