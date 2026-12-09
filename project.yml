@@ -1,0 +1,29 @@
+# Projet Xcode généré par XcodeGen (https://github.com/yonaskolb/XcodeGen) : `xcodegen generate`
+name: ARCHYDOC
+options:
+  bundleIdPrefix: fr.arche
+  deploymentTarget:
+    iOS: "15.0"
+packages:
+  NFCPassportReader:
+    url: https://github.com/AndyQ/NFCPassportReader
+    from: "3.0.0"
+targets:
+  ARCHYDOC:
+    type: application
+    platform: iOS
+    sources: [ARCHYDOC]
+    dependencies:
+      - package: NFCPassportReader
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.arche.archydoc
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        INFOPLIST_FILE: ARCHYDOC/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ARCHYDOC/ARCHYDOC.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Renseignez votre équipe Apple Developer (Xcode > Signing & Capabilities)
+        DEVELOPMENT_TEAM: ""
